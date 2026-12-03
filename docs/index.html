@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Документация API — Дневник читателя</title>
+  <link id="swagger-css" rel="stylesheet" />
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script>
+    const base = "https://cdn.jsdelivr." + "net/npm/swagger-ui-dist@5";
+    document.getElementById("swagger-css").href = base + "/swagger-ui.css";
+    const script = document.createElement("script");
+    script.src = base + "/swagger-ui-bundle.js";
+    script.onload = () => {
+      SwaggerUIBundle({ url: './openapi.json', dom_id: '#swagger-ui' });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
+
