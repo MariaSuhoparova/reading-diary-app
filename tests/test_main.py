@@ -52,3 +52,24 @@ def test_add_and_get_notes():
 def test_book_not_found():
     res = client.patch("/books/9999", json={"rating": 4})
     assert res.status_code == 404
+
+def test_note_for_nonexistent_book():
+    res = client.post("/books/9999/notes", json={"text": "Заметка к несуществующей книге", "page": 10})
+    assert res.status_code == 404
+
+def test_invalid_rating():
+    create_res = client.post("/books", json={"title": "Идиот", "author": "Ф. Достоевский"})
+    book_id = create_res.json()["id"]
+
+    # Оценка больше 5
+    res_high = client.patch(f"/books/{book_id}", json={"rating": 10})
+    assert res_high.status_code == 422
+
+    # Оценка меньше 1
+    res_low = client.patch(f"/books/{book_id}", json={"rating": 0})
+    assert res_low.status_code == 422
+
+def test_invalid_status():
+    res = client.post("/books", json={"title": "Ревизор", "author": "Н. Гоголь", "status": "unknown"})
+    assert res.status_code == 422
+
