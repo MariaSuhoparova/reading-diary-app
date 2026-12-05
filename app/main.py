@@ -5,6 +5,15 @@ from typing import Optional
 from app.database import get_connection, create_tables
 
 app = FastAPI(title="Дневник читателя", version="1.0.0")
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 # Создаём таблицы при запуске сервера
 @app.on_event("startup")
